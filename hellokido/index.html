@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Hello Kido taşındı</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 12px; padding: 24px; box-sizing: border-box; font: 17px/1.5 system-ui, sans-serif; text-align: center; color: #333; background: #fbfdf1 }
+  p { margin: 0 0 8px }
+  a { display: block; padding: 14px 24px; border-radius: 999px; background: #333; color: #fff; text-decoration: none; font-weight: 600 }
+  a + a { background: none; color: #333; text-decoration: underline }
+  .takvim .panel, .yok a, .yok .tasindi, html:not(.yok) .bulunamadi { display: none }
+</style>
+<script>
+  // The calendar link that parents have may arrive broken (#/takvim, %23/takvim, ?fbclid=...%23/takvim):
+  // whatever its form, it goes to the calendar. Everything else goes to the panel, on the same page.
+  (function () {
+    var loc = window.location
+    // Only the old Hello Kido address has moved; any other missing page just says so
+    if (!/^\/hellokido(\/|$)/i.test(loc.pathname)) {
+      document.title = 'Sayfa bulunamadı'
+      document.documentElement.className = 'yok'
+      return
+    }
+    if (/takvim/i.test(loc.pathname + loc.search + loc.hash)) {
+      document.documentElement.className = 'takvim'
+      // Inside the old site's frame the new calendar cannot be shown: the button below opens it instead
+      if (window.top === window.self) loc.replace('https://hellokido.com/takvim')
+      return
+    }
+    var page = /^#\/[a-z-]*$/.test(loc.hash) ? loc.hash : ''
+    if (window.top === window.self) loc.replace('https://panel.hellokido.com/' + page)
+  })()
+</script>
+</head>
+<body>
+  <p class="tasindi">Bu sayfa taşındı.</p>
+  <p class="bulunamadi">Sayfa bulunamadı.</p>
+  <a href="https://hellokido.com/takvim" target="_top">Ders takvimini aç</a>
+  <a class="panel" href="https://panel.hellokido.com/" target="_top">Yönetim paneli</a>
+</body>
+</html>
